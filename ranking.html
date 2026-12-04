@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏆 Leaderboard · Great Universal Writers</title>
+<title>🏆 Final Exam Leaderboard · Great Universal Writers</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -224,8 +224,8 @@
 
 <div class="container">
   <div class="header">
-    <h1>🏆 LEADERBOARD</h1>
-    <p>Great Universal Writers · Midterm Challenge</p>
+    <h1>🏆 FINAL EXAM LEADERBOARD</h1>
+    <p>Great Universal Writers · Final Exam Challenge</p>
   </div>
 
   <div class="content" id="content">
@@ -235,13 +235,13 @@
   <div class="last-update" id="lastUpdate"></div>
 
   <div class="footer">
-    <p>Updated automatically · <a href="https://profjavi.github.io/guw-ranking/">← Play the Exam Challenge</a></p>
+    <p>Updated automatically · <a href="https://profjavi.github.io/guw-ranking/">← Play the Final Exam Challenge</a></p>
   </div>
 </div>
 
 <script>
   // ============================================================
-  // CONFIGURACIÓN: URL de SheetDB API
+  // CONFIGURACIÓN: URL de Google Apps Script
   // ============================================================
   const API_URL = 'https://script.google.com/macros/s/AKfycbzxXdc2f_gu58xfsCvXRzKVA0ffvsmUJXhBfRMGlhXLWHeninBjG_lVDRZJvZhxn3V6Mg/exec';
 
@@ -257,7 +257,7 @@
       if (!response.ok) throw new Error('Network response was not ok');
 
       const responseJson = await response.json();
-const data = responseJson.data;
+      const data = responseJson.data;
 
       // ===== SIN DATOS =====
       if (!data || data.length === 0) {
@@ -265,8 +265,8 @@ const data = responseJson.data;
           <div class="empty">
             <div class="empty-icon">🎮</div>
             <div class="empty-title">No scores yet!</div>
-            <div class="empty-subtitle">Be the first to play the Exam Challenge and claim the top spot.</div>
-            <a href="https://profjavi.github.io/guw-ranking/" class="empty-cta">Play the Exam Challenge →</a>
+            <div class="empty-subtitle">Be the first to play the Final Exam Challenge and claim the top spot.</div>
+            <a href="https://profjavi.github.io/guw-ranking/" class="empty-cta">Play the Final Exam Challenge →</a>
           </div>
         `;
         lastUpdate.textContent = '';
@@ -301,7 +301,7 @@ const data = responseJson.data;
         const user = userMap.get(email);
         user.totalScore += score;
         user.attempts += 1;
-        user.username = username; // Use the most recent username
+        user.username = username;
       });
 
       const leaderboard = Array.from(userMap.values())
@@ -312,8 +312,8 @@ const data = responseJson.data;
           <div class="empty">
             <div class="empty-icon">🎮</div>
             <div class="empty-title">No scores yet!</div>
-            <div class="empty-subtitle">Be the first to play the Exam Challenge and claim the top spot.</div>
-            <a href="https://profjavi.github.io/guw-ranking/" class="empty-cta">Play the Exam Challenge →</a>
+            <div class="empty-subtitle">Be the first to play the Final Exam Challenge and claim the top spot.</div>
+            <a href="https://profjavi.github.io/guw-ranking/" class="empty-cta">Play the Final Exam Challenge →</a>
           </div>
         `;
         lastUpdate.textContent = '';
