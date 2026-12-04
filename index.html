@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎯 The Exam Challenge · Great Universal Writers</title>
+<title>🎯 The Final Exam Challenge · Great Universal Writers</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -448,7 +448,6 @@
     border-left-color: #dc3545;
   }
 
-  /* ===== ESTILOS DE LA TABLA DE LÍDERES ===== */
   .leaderboard-table {
     width: 100%;
     border-collapse: collapse;
@@ -608,10 +607,10 @@
 
 <div class="game-container">
   <div class="header">
-    <h1>🎯 GREAT UNIVERSAL <span>WRITERS</span></h1>
+    <h1>🎯 GREAT UNIVERSAL <span>WRITERS</span> · FINAL</h1>
     <div class="score-board">
       <div class="score-item" id="scoreDisplay">Score: 0</div>
-      <div class="score-item green" id="cardDisplay">Q: 0/10</div>
+      <div class="score-item green" id="cardDisplay">Q: 0/12</div>
     </div>
   </div>
 
@@ -631,12 +630,12 @@
   // Tiempo por pregunta (en segundos)
   const SECONDS_PER_QUESTION = 30;
 
-  // Fecha de cierre: 29 de septiembre, 6:30 AM hora del centro de México
-  // 6:30 AM CDMX = 12:30 UTC (México ya no usa horario de verano desde 2022)
-  const DEADLINE = new Date('2026-09-29T12:30:00Z');
+  // Fecha de cierre: 8 de diciembre, 13:20 CDMX
+  // 13:20 CDMX = 19:20 UTC (México = UTC-6 todo el año desde 2022)
+  const DEADLINE = new Date('2026-12-08T19:20:00Z');
 
   // ============================================================
-  // BANCO DE 90 PREGUNTAS (15 por tema)
+  // BANCO DE 180 PREGUNTAS (15 por tema, 12 temas)
   // ============================================================
   const questionBank = [
     // ===== TOPIC 1: EPIC & EPOPEE (15) =====
@@ -739,7 +738,109 @@
     { topic: "North American Literature", q: "Which work by Mark Twain is a semi-autobiographical novel based on his own childhood experiences?", options: ["The Adventures of Tom Sawyer", "Moby-Dick", "The Raven"], correct: 0 },
     { topic: "North American Literature", q: "Which of Edgar Allan Poe's works is a poem about a mysterious raven that visits a grieving narrator?", options: ["The Tell-Tale Heart", "The Raven", "The Fall of the House of Usher"], correct: 1 },
     { topic: "North American Literature", q: "What is the central symbol in Herman Melville's Moby-Dick?", options: ["A golden treasure", "A white whale", "A magical sword"], correct: 1 },
-    { topic: "North American Literature", q: "What specific characteristic of North American literature is described as \"writers have an agile and simple way of writing\"?", options: ["The use of complex, Latinized language", "The agile and simple way of writing in narrative", "The use of scientific language"], correct: 1 }
+    { topic: "North American Literature", q: "What specific characteristic of North American literature is described as \"writers have an agile and simple way of writing\"?", options: ["The use of complex, Latinized language", "The agile and simple way of writing in narrative", "The use of scientific language"], correct: 1 },
+
+    // ===== TOPIC 7: LATIN AMERICAN LITERATURE (15) =====
+    { topic: "Latin American Literature", q: "Who wrote La Araucana, and what event does it narrate?", options: ["Alonso de Ercilla y Zúñiga; the fierce fight between the Araucanians and the conquerors", "Bernardo de Balbuena; the greatness of Mexico City", "Sor Juana Inés de la Cruz; the defense of women's right to study"], correct: 0 },
+    { topic: "Latin American Literature", q: "What is the main theme of Bernardo de Balbuena's Grandeza mexicana?", options: ["A detailed literary portrait of Mexico City (history, architecture, customs, people)", "The life of the Araucanian indigenous people", "The philosophical awakening of human knowledge"], correct: 0 },
+    { topic: "Latin American Literature", q: "Which work by Gutierre de Cetina has transcended the centuries?", options: ["Madrigal", "La Araucana", "Grandeza mexicana"], correct: 0 },
+    { topic: "Latin American Literature", q: "What physical condition is mentioned about Juan Ruiz de Alarcón, and how did it affect him?", options: ["He was hunchback and limping; it closed some doors, including teaching, but he found success in theater", "He was blind; he dictated his works", "He was deaf; he wrote only poetry"], correct: 0 },
+    { topic: "Latin American Literature", q: "What is Sor Juana Inés de la Cruz's most important work, and what does it defend?", options: ["The Answer; it defends her right to think, read, study, and write", "Primero sueño; it defends the right to vote", "La Araucana; it defends indigenous rights"], correct: 0 },
+    { topic: "Latin American Literature", q: "Why was Sor Juana Inés de la Cruz called 'The Tenth Muse'?", options: ["Because those who appreciated her letters saw her that way", "Because she was the tenth daughter of her family", "Because she wrote ten books"], correct: 0 },
+    { topic: "Latin American Literature", q: "Who introduced Romanticism in Argentina, and in what year?", options: ["Esteban Echeverría, in 1839", "Domingo Faustino Sarmiento, in 1850", "José López Portillo, in 1870"], correct: 0 },
+    { topic: "Latin American Literature", q: "What is the main theme of Esteban Echeverría's La cautiva?", options: ["The suffering and captivity of a woman on the frontier", "The life of the Araucanian warriors", "The greatness of Mexico City"], correct: 0 },
+    { topic: "Latin American Literature", q: "What does Domingo Faustino Sarmiento's Facundo compare?", options: ["The life of the countryside and that of the city (civilization vs. barbarism)", "The life of the Araucanians and the conquerors", "The life of Sor Juana and the convent"], correct: 0 },
+    { topic: "Latin American Literature", q: "Why was Sarmiento exiled?", options: ["Because he was against the dictatorship of Juan Manuel de Rosas", "Because he wrote La cautiva", "Because he was a priest"], correct: 0 },
+    { topic: "Latin American Literature", q: "Which work by José López Portillo y Rojas gave him the epithet 'father of the rural novel'?", options: ["La parcela", "La cautiva", "Facundo"], correct: 0 },
+    { topic: "Latin American Literature", q: "What is the main theme of José López Portillo y Rojas's La parcela?", options: ["The relationship between man and his land", "The life of the Araucanians", "The defense of women's right to study"], correct: 0 },
+    { topic: "Latin American Literature", q: "What are the extra characteristics of Naturalism in Latin America?", options: ["Works written in a crude and dramatic way, as a denunciation", "Works written in a poetic and idealized way", "Works written only in Latin"], correct: 0 },
+    { topic: "Latin American Literature", q: "What narrative perspective does Baldomero Lillo use in his works?", options: ["Third-person omniscient", "First-person", "Second-person"], correct: 0 },
+    { topic: "Latin American Literature", q: "What is the main characteristic of Baldomero Lillo's style?", options: ["Simplicity and sobriety of language, with dramatic force in his themes", "Complex, Latinized language with many mythological references", "Humorous and satirical tone"], correct: 0 },
+
+    // ===== TOPIC 8: GENERATION OF 98 (15) =====
+    { topic: "Generation of 98", q: "What specific event in 1898 marked the Generation of '98?", options: ["The loss of Spain's last colonies (Cuba, Puerto Rico, Philippines) after the Spanish-American War", "The discovery of America", "The French Revolution"], correct: 0 },
+    { topic: "Generation of 98", q: "What was the immediate cause of the Spanish-American War?", options: ["The explosion of the battleship Maine", "The invasion of Cuba by Spain", "The Treaty of Paris"], correct: 0 },
+    { topic: "Generation of 98", q: "What did the Treaty of Paris (December 10, 1898) establish?", options: ["Cuba's independence, and Puerto Rico and the Philippines incorporated into the United States", "Spain's victory over the United States", "The return of all colonies to Spain"], correct: 0 },
+    { topic: "Generation of 98", q: "What was the general response of young Spaniards to the crisis of 1898?", options: ["Apathy, except for a group that raised its voice: the Generation of '98", "Immediate revolution", "Mass migration to America"], correct: 0 },
+    { topic: "Generation of 98", q: "What is the main concern of the Generation of '98?", options: ["The identity of Spain: what it means to be Spanish", "The conquest of new territories", "The industrial revolution"], correct: 0 },
+    { topic: "Generation of 98", q: "What literary genres predominated in the Generation of '98?", options: ["Essay, novel, and poetry", "Only theater", "Only epic poetry"], correct: 0 },
+    { topic: "Generation of 98", q: "Why was the attitude of the Generation of '98 pessimistic?", options: ["Due to the social context (loss of colonies, national crisis)", "Because they hated literature", "Because they were all sick"], correct: 0 },
+    { topic: "Generation of 98", q: "Who are the main exponents of the Generation of '98?", options: ["Miguel de Unamuno, Pío Baroja, Azorín, Antonio Machado", "Rubén Darío, Amado Nervo, José Juan Tablada", "García Márquez, Cortázar, Fuentes"], correct: 0 },
+    { topic: "Generation of 98", q: "What is the main theme of Miguel de Unamuno's Mist (Niebla)?", options: ["Existentialism: Augustus wants to commit suicide but discovers he is not a real person", "The life of the Araucanians", "The greatness of Mexico City"], correct: 0 },
+    { topic: "Generation of 98", q: "In Mist, what does Unamuno reveal to Augustus when he tries to commit suicide?", options: ["That he cannot commit suicide because he is not a real person (he is a fictional character)", "That Eugenia still loves him", "That he is actually a king"], correct: 0 },
+    { topic: "Generation of 98", q: "What does Azorín's The Route of Don Quixote describe?", options: ["The places through which Don Quixote passed, which Azorín was visiting", "The life of the Araucanians", "The defense of women's right to study"], correct: 0 },
+    { topic: "Generation of 98", q: "What is the main theme of Pío Baroja's The Tree of Science?", options: ["The life of Andrés Hurtado, a medical student without vocation who ends up taking his own life", "The greatness of Mexico City", "The life of Sor Juana"], correct: 0 },
+    { topic: "Generation of 98", q: "What work made Antonio Machado famous?", options: ["Soledades", "La Araucana", "Facundo"], correct: 0 },
+    { topic: "Generation of 98", q: "What is the main characteristic of Antonio Machado's poetry?", options: ["Intimate, reflective, and connected to the Castilian landscape", "Epic and heroic", "Humorous and satirical"], correct: 0 },
+    { topic: "Generation of 98", q: "What does the Generation of '98 seek in its literature?", options: ["To regenerate the country and reflect on Spanish identity", "To imitate French literature", "To write only in Latin"], correct: 0 },
+
+    // ===== TOPIC 9: MODERNISM (15) =====
+    { topic: "Modernism", q: "What specific historical context gave rise to Modernism?", options: ["The crisis of the end of the century in Europe, the Industrial Revolution, and the triumph of capitalism/materialism", "The discovery of America", "The French Revolution"], correct: 0 },
+    { topic: "Modernism", q: "Why did artists lose their patrons during Modernism?", options: ["Because they were considered unproductive beings who did not bring material goods", "Because they refused to work", "Because they all moved to America"], correct: 0 },
+    { topic: "Modernism", q: "What did the Parnassian poets argue was the only function of poetry?", options: ["To exalt beauty through beautiful and harmonious language", "To denounce social injustice", "To teach morality"], correct: 0 },
+    { topic: "Modernism", q: "Who started the Modernist movement?", options: ["Rubén Darío (Nicaragua)", "Amado Nervo (Mexico)", "José Juan Tablada (Mexico)"], correct: 0 },
+    { topic: "Modernism", q: "What is the main characteristic of Modernism?", options: ["It exalts imagination above scientific norms and gives great importance to aesthetic form", "It exalts science above imagination", "It rejects all aesthetic form"], correct: 0 },
+    { topic: "Modernism", q: "What was the most popular literary genre in Modernism?", options: ["Poetry", "The novel", "The essay"], correct: 0 },
+    { topic: "Modernism", q: "What themes are characteristic of Modernism?", options: ["The symbol, distant and exotic cultures, transcendence, and the cosmopolitan being", "The life of the Araucanians", "The Spanish Civil War"], correct: 0 },
+    { topic: "Modernism", q: "What is the main theme of Amado Nervo's poetry?", options: ["Love and death", "War and conquest", "Science and technology"], correct: 0 },
+    { topic: "Modernism", q: "What specific event marked Amado Nervo's work?", options: ["The loss of his wife, Ana Cecilia Luisa Dailiez", "The loss of Spain's colonies", "The discovery of America"], correct: 0 },
+    { topic: "Modernism", q: "What work by Rubén Darío is considered a milestone of Modernism, published in 1888?", options: ["Azul...", "Prosas profanas", "Soledades"], correct: 0 },
+    { topic: "Modernism", q: "What does Rubén Darío's Prosas profanas (1896) represent?", options: ["A literary revolution that broke down borders between Latin American countries", "The end of Modernism", "The beginning of Realism"], correct: 0 },
+    { topic: "Modernism", q: "What specific influence did José Juan Tablada receive from his trip to Japan in 1900?", options: ["Japanese poetry: simplicity and beauty hidden in few words", "Japanese theater: kabuki", "Japanese painting: ukiyo-e"], correct: 0 },
+    { topic: "Modernism", q: "What are the main themes of José Juan Tablada's poetry?", options: ["Nature, the human condition, and reflection on Mexican identity", "War and conquest", "Science and technology"], correct: 0 },
+    { topic: "Modernism", q: "What is the main characteristic of Modernist poetry according to Rubén Darío?", options: ["It is not a closed or rigid school: it is a free spirit that believes in the power of the word to transform the world", "It strictly follows classical rules", "It rejects all beauty"], correct: 0 },
+    { topic: "Modernism", q: "What does Modernism seek regarding nationality?", options: ["To make literature without nationality, with influences from different parts of the world", "To write only about national themes", "To reject all foreign influence"], correct: 0 },
+
+    // ===== TOPIC 10: AVANT-GARDES (15) =====
+    { topic: "Avant-Gardes", q: "When did the avant-gardes emerge?", options: ["Between the First and Second World Wars (1914–1939)", "During the 19th century", "After World War II"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What is the main purpose of the avant-garde manifestos?", options: ["To make known the feeling about the existing political and social situation", "To sell more books", "To teach grammar"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What is 'flow of consciousness'?", options: ["A style in which the author embodies thoughts and ideas as they come out of the mind, without order", "A type of rhyme", "A theatrical technique"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What is 'automatic writing', and who used it?", options: ["Writing whatever comes to mind without consistency or cohesion; used by André Breton", "Writing with a typewriter; used by Hemingway", "Writing in Latin; used by the Church"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What does Expressionism reflect?", options: ["Existential distress, emotions, and themes like madness, fear, war, and anguish", "Speed and technology", "Chaos and irrationality"], correct: 0 },
+    { topic: "Avant-Gardes", q: "Who initiated Futurism, and what did it exalt?", options: ["Filippo Tommaso Marinetti; modernity, speed, and technology", "André Breton; the irrational and the dream", "Tristan Tzara; chaos and irrationality"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What was the main reaction of Dadaism?", options: ["A reaction to the horror of World War I, promoting chaos and irrationality", "A reaction to Romanticism", "A reaction to Modernism"], correct: 0 },
+    { topic: "Avant-Gardes", q: "Who founded Surrealism, and in what year?", options: ["André Breton, in 1924", "Filippo Tommaso Marinetti, in 1909", "Tristan Tzara, in 1916"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What does Surrealism seek?", options: ["Truth, the solution to the problem of existence, and human expression in all its forms", "Speed and technology", "Chaos and destruction"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What is the main characteristic of Ultraism?", options: ["Aesthetic renewal, eliminating ornamental elements and focusing on metaphor and image", "Exalting speed and technology", "Promoting chaos and irrationality"], correct: 0 },
+    { topic: "Avant-Gardes", q: "Who was the greatest exponent of Creationism?", options: ["Vicente Huidobro (Chile)", "Jorge Luis Borges (Argentina)", "Manuel Maples Arce (Mexico)"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What does Creationism propose?", options: ["That the literary work is totally autonomous from the world, and poetry should be generated naturally", "That art should imitate nature", "That art should reflect society"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What is Estridentism, and who was its main exponent?", options: ["A Mexican movement that combined Futurism and Dadaism; Manuel Maples Arce", "A French movement that combined Surrealism and Dadaism; André Breton", "A Spanish movement that combined Ultraism and Creationism; Vicente Huidobro"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What did De Stijl promote in literature?", options: ["Clarity, simplicity, and a precise formal style", "Chaos and irrationality", "Speed and technology"], correct: 0 },
+    { topic: "Avant-Gardes", q: "What was the ultimate goal of the avant-garde?", options: ["A revolution not only artistic but ideological, to denounce and change the established regime", "To sell more books", "To return to classical art"], correct: 0 },
+
+    // ===== TOPIC 11: POSTMODERNISM (15) =====
+    { topic: "Postmodernism", q: "When did Postmodernism arise?", options: ["After World War II, in the context of the Cold War", "During the 19th century", "Before World War I"], correct: 0 },
+    { topic: "Postmodernism", q: "What is the main characteristic of Postmodernism regarding meaning?", options: ["It rejects the idea of absolute meaning and embraces randomness and disorder", "It seeks absolute truth", "It follows classical rules"], correct: 0 },
+    { topic: "Postmodernism", q: "What is 'intertextuality' in Postmodernism?", options: ["Writing in dialogue with other texts, using pastiche and combining high and low culture", "Writing only about oneself", "Writing without any reference to other texts"], correct: 0 },
+    { topic: "Postmodernism", q: "What is a 'metanarrative'?", options: ["A narrative that reflects on itself, where characters or the narrator become aware that they are within a story", "A narrative about the future", "A narrative without characters"], correct: 0 },
+    { topic: "Postmodernism", q: "What is an 'untrusted narrator' in Postmodernism?", options: ["A narrator who distorts the story, making the reader question the truth of what they read", "A narrator who tells only the truth", "A narrator who does not speak"], correct: 0 },
+    { topic: "Postmodernism", q: "What is 'free indirect style'?", options: ["A style that allows the voice of the narrator and the characters to mix", "A style without punctuation", "A style written only in verse"], correct: 0 },
+    { topic: "Postmodernism", q: "What is the role of comedy and irony in Postmodernism?", options: ["They are often used to reflect comic situations and exaggerated characters", "They are eliminated", "They are used only in tragedy"], correct: 0 },
+    { topic: "Postmodernism", q: "Who are the most representative authors of Postmodernism?", options: ["Thomas Pynchon, Kurt Vonnegut, James Joyce, Joseph Heller", "Rubén Darío, Amado Nervo, José Juan Tablada", "García Márquez, Cortázar, Fuentes"], correct: 0 },
+    { topic: "Postmodernism", q: "What is the main theme of Kurt Vonnegut's Slaughterhouse-Five?", options: ["The bombing of Dresden and the kidnapping of Billy Pilgrim by extraterrestrials", "The life of the Araucanians", "The defense of women's right to study"], correct: 0 },
+    { topic: "Postmodernism", q: "What specific narrative technique does James Joyce use in Ulysses?", options: ["Stream of consciousness (inner monologue)", "Automatic writing", "Free indirect style"], correct: 0 },
+    { topic: "Postmodernism", q: "What is the main theme of Joseph Heller's Something Happened?", options: ["The existential crisis of Bob Slocum, a successful executive who feels dissatisfied and disconnected", "The bombing of Dresden", "The life of Sor Juana"], correct: 0 },
+    { topic: "Postmodernism", q: "What does Postmodernism question regarding truth?", options: ["The existence of an absolute truth, proposing that all realities are subjective and relative", "The existence of science", "The existence of art"], correct: 0 },
+    { topic: "Postmodernism", q: "What is 'pastiche' in Postmodernism?", options: ["The imitation of other authors' styles and genres", "The rejection of all styles", "The use of only one style"], correct: 0 },
+    { topic: "Postmodernism", q: "What is the main characteristic of Postmodernist narrative?", options: ["It is not complicated; it uses experimentation with narrative time and untrusted narrators", "It strictly follows chronological order", "It uses only one narrative voice"], correct: 0 },
+    { topic: "Postmodernism", q: "What question does Postmodernism pose about art?", options: ["If everything is allowed, how can one distinguish what truly constitutes an artistic work?", "How can art be sold?", "How can art be taught?"], correct: 0 },
+
+    // ===== TOPIC 12: LITERARY RENEWAL IN LATIN AMERICA (15) =====
+    { topic: "Literary Renewal in Latin America", q: "What is the Latin American Boom?", options: ["The first literary movement that emerged in Latin America and aroused the curiosity of the whole world", "A political movement", "An economic crisis"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What role did publishers play in the Latin American Boom?", options: ["They took the risk of publishing experimental texts, creating a new type of audience", "They rejected all Latin American authors", "They published only European authors"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What genre revolved around the Latin American Boom?", options: ["The novel, although many authors also wrote short stories", "Poetry", "The essay"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What is one of the main characteristics of the Boom regarding narrative?", options: ["Experimentation: different types of narrators, non-linear order, jumps in time, disordered chronologies", "Strict chronological order", "Only one narrative voice"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What is 'magical realism'?", options: ["A way of telling where the fantastic happens as if it were the most normal thing in the world", "A way of telling only fantastic stories", "A way of telling only realistic stories"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "Who wrote Cien años de soledad, and what family does it narrate?", options: ["Gabriel García Márquez; the Buendía family in Macondo", "Carlos Fuentes; the Cienfuegos family in Mexico City", "Julio Cortázar; the Oliveira family in Paris"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What specific technique does Juan Rulfo use in Pedro Páramo?", options: ["Non-chronological order", "Stream of consciousness", "Automatic writing"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What is 'stream of consciousness'?", options: ["A technique where the character's thoughts are shown through writing, without continuity or logic", "A technique where the narrator tells only the truth", "A technique where the author writes in Latin"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What specific novel by James Joyce occurs in a single day?", options: ["Ulysses", "Pedro Páramo", "Cien años de soledad"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What is the main theme of Carlos Fuentes's La región más transparente?", options: ["A portrait of Mexico City: complex, vibrant, chaotic, full of contrast", "The life of the Araucanians", "The bombing of Dresden"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "Who is the main character of La región más transparente, and what is his role?", options: ["Ixca Cienfuegos; a guide or witness who observes everything that happens in the city", "Billy Pilgrim; a soldier kidnapped by extraterrestrials", "Bob Slocum; a successful executive"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What specific work by Julio Cortázar is mentioned as representative of the Boom?", options: ["Rayuela", "Cien años de soledad", "La región más transparente"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What does Gabriel García Márquez say about magical realism in Cien años de soledad?", options: ["That in Macondo, fantastic things happen as if they were normal (rain of yellow flowers, ascending to heaven)", "That everything is a dream", "That nothing fantastic happens"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What is the main characteristic of time management in the Latin American Boom?", options: ["Time does not necessarily coincide with everyday perception; there are jumps in time and disordered chronologies", "Time is always linear", "Time is not mentioned"], correct: 0 },
+    { topic: "Literary Renewal in Latin America", q: "What does the conclusion say about the Boom and Latin America?", options: ["The Boom, with all its wonders and strangeness, could only have happened in Latin America", "The Boom was a European invention", "The Boom was a political movement"], correct: 0 }
   ];
 
   // ============================================================
@@ -777,7 +878,13 @@
       "Renaissance",
       "Spanish Golden Age",
       "Romanticism, Realism & Naturalism",
-      "North American Literature"
+      "North American Literature",
+      "Latin American Literature",
+      "Generation of 98",
+      "Modernism",
+      "Avant-Gardes",
+      "Postmodernism",
+      "Literary Renewal in Latin America"
     ];
     const selected = [];
 
@@ -786,12 +893,6 @@
       const randomQ = topicQuestions[Math.floor(Math.random() * topicQuestions.length)];
       selected.push(randomQ);
     });
-
-    const remaining = questionBank.filter(q => !selected.includes(q));
-    const shuffledRemaining = shuffle(remaining);
-    for (let i = 0; i < 4; i++) {
-      selected.push(shuffledRemaining[i]);
-    }
 
     return shuffle(selected).map(q => shuffleOptions(q));
   }
@@ -832,7 +933,7 @@
         <div class="closed-title">Challenge Closed</div>
         <div class="closed-badge">⏰ Deadline reached</div>
         <div class="closed-message">
-          The Interactive Exam Challenge is now closed. It was available until <strong>Monday, September 29, at 6:30 AM (Mexico City time)</strong>.
+          The Interactive Final Exam Challenge is now closed. It was available until <strong>Tuesday, December 8, at 1:20 PM (Mexico City time)</strong>.
           <br><br>
           If you already played, your score has been recorded. The leaderboard will remain visible for reference.
         </div>
@@ -846,7 +947,6 @@
   // PANTALLA DE IDENTIFICACIÓN
   // ============================================================
   function showIdentificationScreen() {
-    // Si la fecha de cierre ya pasó, mostrar pantalla de cierre
     if (isChallengeClosed()) {
       showClosedScreen();
       return;
@@ -872,8 +972,8 @@
           <ul>
             <li>You have <strong>${SECONDS_PER_QUESTION} seconds per question</strong></li>
             <li>If time runs out, the question is marked as <strong>incorrect</strong></li>
-            <li>Total time per attempt: <strong>${SECONDS_PER_QUESTION * 10 / 60} minutes</strong></li>
-            <li>The challenge closes on <strong>September 29, 6:30 AM (CDMX)</strong></li>
+            <li>Total time per attempt: <strong>${SECONDS_PER_QUESTION * 12 / 60} minutes</strong></li>
+            <li>The challenge closes on <strong>December 8, 1:20 PM (CDMX)</strong></li>
           </ul>
         </div>
 
@@ -932,7 +1032,6 @@
   // JUEGO
   // ============================================================
   function startGame() {
-    // Verificar cierre de nuevo (por si acaso)
     if (isChallengeClosed()) {
       showClosedScreen();
       return;
@@ -947,7 +1046,6 @@
   }
 
   function showQuestion() {
-    // Limpiar cualquier temporizador previo
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -996,7 +1094,6 @@
       if (timerDisplay) {
         timerDisplay.textContent = `⏱️ ${timeLeft}s`;
 
-        // Cambiar color según el tiempo restante
         timerDisplay.classList.remove('warning', 'danger');
         if (timeLeft <= 5) {
           timerDisplay.classList.add('danger');
@@ -1021,7 +1118,6 @@
     const options = document.querySelectorAll('.option-btn');
     const feedbackArea = document.getElementById('feedbackArea');
 
-    // Marcar la correcta en verde, no marcar incorrecta (porque nadie eligió)
     options.forEach((btn, i) => {
       btn.disabled = true;
       if (i === q.correct) {
@@ -1029,7 +1125,6 @@
       }
     });
 
-    // Registrar error por tema
     topicErrors[q.topic] = (topicErrors[q.topic] || 0) + 1;
 
     feedbackArea.innerHTML = `
@@ -1054,7 +1149,6 @@
     if (answered) return;
     answered = true;
 
-    // Detener el temporizador
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -1107,7 +1201,6 @@
   // PANTALLA FINAL + ENVÍO A SHEETDB
   // ============================================================
   function showEndScreen() {
-    // Limpiar temporizador
     if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -1131,21 +1224,21 @@
 
     let title, message, tip;
 
-    if (score === 100) {
+    if (score === 120) {
       title = "🏆 PERFECTION!";
       message = "You nailed every single question. This is extraordinary.";
-      tip = "<strong>Tip:</strong> You're more than ready for the Midterm. Keep your momentum by reviewing the two topics you find most challenging—even perfection has room for mastery.";
-    } else if (score >= 90) {
+      tip = "<strong>Tip:</strong> You're more than ready for the Final Exam. Keep your momentum by reviewing the two topics you find most challenging—even perfection has room for mastery.";
+    } else if (score >= 108) {
       title = "🌟 OUTSTANDING!";
-      message = "You're in excellent shape for the exam.";
+      message = "You're in excellent shape for the Final Exam.";
       tip = "<strong>Tip:</strong> Focus on the one or two questions you missed. Re-read those specific topics and try teaching them to a classmate. Teaching is the fastest way to lock in knowledge.";
-    } else if (score >= 70) {
+    } else if (score >= 84) {
       title = "✅ YOU PASS!";
       message = "You made it, but just barely. There's room to grow.";
-      tip = "<strong>Tip:</strong> Create a concept map connecting all six topics. Then use active recall: close your notes and explain each topic out loud. Repeat until you can do it without hesitation.";
+      tip = "<strong>Tip:</strong> Create a concept map connecting all twelve topics. Then use active recall: close your notes and explain each topic out loud. Repeat until you can do it without hesitation.";
     } else {
       title = "📚 KEEP STUDYING";
-      message = "This score means you need more review before the Midterm.";
+      message = "This score means you need more review before the Final Exam.";
       tip = "<strong>Tip:</strong> Don't panic. Start with the topic you feel most confident about, then move to the hardest one. Use flashcards, teach a friend, and get a good night's sleep before the exam. You've got this.";
     }
 
@@ -1156,7 +1249,7 @@
         <div class="stats-row">
           <div class="stat-box">
             <div class="stat-label">This Attempt</div>
-            <div class="stat-value">${score}/100</div>
+            <div class="stat-value">${score}/120</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">Total Score</div>
@@ -1192,41 +1285,39 @@
   }
 
   async function submitScoreToSheetDB(attemptScore, totalScore) {
-  const submissionBox = document.getElementById('submissionBox');
+    const submissionBox = document.getElementById('submissionBox');
 
-  try {
-    const payload = JSON.stringify({
-      email: studentEmail,
-      username: studentUsername,
-      score: attemptScore,
-      totalScore: totalScore
-    });
+    try {
+      const payload = JSON.stringify({
+        email: studentEmail,
+        username: studentUsername,
+        score: attemptScore,
+        totalScore: totalScore
+      });
 
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: payload
-    });
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: payload
+      });
 
-    // Con mode: 'no-cors', no podemos leer la respuesta.
-    // Asumimos éxito si no hay excepción.
-    submissionBox.className = 'submission-box submitted';
-    submissionBox.innerHTML = `
-      <p>✅ Score submitted successfully! Check the leaderboard to see your rank.</p>
-    `;
+      submissionBox.className = 'submission-box submitted';
+      submissionBox.innerHTML = `
+        <p>✅ Score submitted successfully! Check the leaderboard to see your rank.</p>
+      `;
 
-  } catch (error) {
-    console.error('Error submitting score:', error);
-    submissionBox.className = 'submission-box error';
-    submissionBox.innerHTML = `
-      <p>❌ Could not submit your score automatically. Please try again.</p>
-      <button class="btn-secondary" onclick="retrySubmit()">🔄 Retry Submission</button>
-    `;
+    } catch (error) {
+      console.error('Error submitting score:', error);
+      submissionBox.className = 'submission-box error';
+      submissionBox.innerHTML = `
+        <p>❌ Could not submit your score automatically. Please try again.</p>
+        <button class="btn-secondary" onclick="retrySubmit()">🔄 Retry Submission</button>
+      `;
+    }
   }
-}
 
   function retrySubmit() {
     const submissionBox = document.getElementById('submissionBox');
@@ -1268,7 +1359,7 @@
       if (!response.ok) throw new Error('Network response was not ok');
 
       const responseJson = await response.json();
-const data = responseJson.data;
+      const data = responseJson.data;
 
       if (!data || data.length === 0) {
         leaderboardContent.innerHTML = `
@@ -1365,7 +1456,6 @@ const data = responseJson.data;
   // ============================================================
   // INIT
   // ============================================================
-  // Verificar si el challenge está cerrado antes de mostrar nada
   if (isChallengeClosed()) {
     showClosedScreen();
   } else {
