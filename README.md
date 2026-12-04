@@ -1,2 +1,2 @@
 # guw-ranking
-Leaderboard for Great Universal Writers Midterm Challenge
+Leaderboard for Great Universal Writers Final Exam Challenge
