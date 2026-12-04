@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🎯 The Final Exam Challenge · Great Universal Writers</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -545,39 +546,105 @@
 
   .leaderboard-error { color: #dc3545; }
 
-  .closed-screen {
+  .closed-screen { padding: 20px; }
+  .closed-screen .closed-icon { font-size: 4rem; margin-bottom: 20px; }
+  .closed-screen .closed-title { color: #004943; font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; }
+  .closed-screen .closed-message { color: #666; font-size: 1.05rem; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; }
+  .closed-screen .closed-badge { display: inline-block; background: #fee2e2; color: #7f1d1d; padding: 10px 20px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; margin-bottom: 25px; }
+
+  h2.perfect { color: #F18625; text-shadow: 0 2px 10px rgba(241,134,37,0.3); }
+  h2.outstanding { color: #28a745; }
+  h2.pass { color: #004943; }
+  h2.keep { color: #666; }
+
+  .study-arsenal {
+    background: #F5F5F5;
+    border-left: 5px solid #004943;
+    border-radius: 10px;
     padding: 20px;
+    margin: 25px 0;
+    text-align: left;
   }
 
-  .closed-screen .closed-icon {
-    font-size: 4rem;
-    margin-bottom: 20px;
+  .arsenal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
   }
 
-  .closed-screen .closed-title {
+  .arsenal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .arsenal-btn.roadmap { border-left: 5px solid #F18625; }
+  .arsenal-btn.notebook { border-left: 5px solid #004943; }
+
+  .arsenal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .arsenal-title {
+    font-weight: 700;
     color: #004943;
-    font-size: 1.8rem;
-    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .arsenal-desc {
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  .arsenal-arrow {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    font-weight: bold;
+    padding-left: 10px;
+  }
+
+  .arsenal-btn:hover .arsenal-arrow {
+    color: #F18625;
+  }
+
+  .poem-box {
+    background: #fdfbf7;
+    border: 1px solid #e5e0d5;
+    border-left: 5px solid #c4a46c;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 25px auto;
+    max-width: 500px;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: #4a4a4a;
+    line-height: 1.8;
+    box-shadow: inset 0 0 15px rgba(196,164,108,0.05);
+  }
+  .poem-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-style: normal;
+    color: #8c6f3e;
     margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
   }
-
-  .closed-screen .closed-message {
-    color: #666;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    max-width: 600px;
-    margin: 0 auto 25px auto;
-  }
-
-  .closed-screen .closed-badge {
-    display: inline-block;
-    background: #fee2e2;
-    color: #7f1d1d;
-    padding: 10px 20px;
-    border-radius: 50px;
-    font-weight: 700;
+  .poem-author {
+    margin-top: 15px;
     font-size: 0.9rem;
-    margin-bottom: 25px;
+    font-weight: bold;
+    font-style: normal;
+    color: #8c6f3e;
   }
 
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -626,16 +693,13 @@
   // CONFIGURACIÓN GENERAL
   // ============================================================
   const API_URL = 'https://script.google.com/macros/s/AKfycbzxXdc2f_gu58xfsCvXRzKVA0ffvsmUJXhBfRMGlhXLWHeninBjG_lVDRZJvZhxn3V6Mg/exec';
-
-  // Tiempo por pregunta (en segundos)
   const SECONDS_PER_QUESTION = 30;
 
-  // Fecha de cierre: 8 de diciembre, 13:20 CDMX
-  // 13:20 CDMX = 19:20 UTC (México = UTC-6 todo el año desde 2022)
-  const DEADLINE = new Date('2026-12-08T19:20:00Z');
+  // Deadline: 8 de diciembre, 1:00 PM CDMX = 19:00 UTC
+  const DEADLINE = new Date('2026-12-08T19:00:00Z');
 
   // ============================================================
-  // BANCO DE 180 PREGUNTAS (15 por tema, 12 temas)
+  // BANCO DE 180 PREGUNTAS (15 por tema)
   // ============================================================
   const questionBank = [
     // ===== TOPIC 1: EPIC & EPOPEE (15) =====
@@ -873,27 +937,17 @@
 
   function selectQuestions() {
     const topics = [
-      "Epic & Epopee",
-      "Medieval Songs",
-      "Renaissance",
-      "Spanish Golden Age",
-      "Romanticism, Realism & Naturalism",
-      "North American Literature",
-      "Latin American Literature",
-      "Generation of 98",
-      "Modernism",
-      "Avant-Gardes",
-      "Postmodernism",
-      "Literary Renewal in Latin America"
+      "Epic & Epopee", "Medieval Songs", "Renaissance", "Spanish Golden Age",
+      "Romanticism, Realism & Naturalism", "North American Literature",
+      "Latin American Literature", "Generation of 98", "Modernism",
+      "Avant-Gardes", "Postmodernism", "Literary Renewal in Latin America"
     ];
     const selected = [];
-
     topics.forEach(topic => {
       const topicQuestions = questionBank.filter(q => q.topic === topic);
       const randomQ = topicQuestions[Math.floor(Math.random() * topicQuestions.length)];
       selected.push(randomQ);
     });
-
     return shuffle(selected).map(q => shuffleOptions(q));
   }
 
@@ -902,9 +956,7 @@
       text: text,
       isCorrect: i === question.correct
     })));
-
     const newCorrectIndex = shuffled.findIndex(opt => opt.isCorrect);
-
     return {
       topic: question.topic,
       q: question.q,
@@ -919,9 +971,6 @@
     progressFill.style.width = `${(currentQuestion / selectedQuestions.length) * 100}%`;
   }
 
-  // ============================================================
-  // VERIFICACIÓN DE FECHA DE CIERRE
-  // ============================================================
   function isChallengeClosed() {
     return new Date() >= DEADLINE;
   }
@@ -932,20 +981,47 @@
         <div class="closed-icon">🔒</div>
         <div class="closed-title">Challenge Closed</div>
         <div class="closed-badge">⏰ Deadline reached</div>
-        <div class="closed-message">
-          The Interactive Final Exam Challenge is now closed. It was available until <strong>Tuesday, December 8, at 1:20 PM (Mexico City time)</strong>.
-          <br><br>
-          If you already played, your score has been recorded. The leaderboard will remain visible for reference.
+        
+        <div class="closed-message" style="text-align: left; background: #F5F5F5; padding: 25px; border-radius: 12px; border-left: 5px solid #F18625; margin-top: 20px;">
+          <p style="margin-bottom: 15px; font-size: 1.1rem; font-weight: 700; color: #004943;">
+            The Interactive Final Exam Challenge is now officially closed. It was available until Tuesday, December 8, at 1:00 PM (Mexico City time).
+          </p>
+          <p style="margin-bottom: 15px; color: #333; line-height: 1.6;">
+            But listen to me carefully: <strong>this game closing does not mean your preparation ends.</strong> I have absolute confidence that you are going to triumph in this exam. The knowledge is already in your head. Trust what you know. Trust your training. 
+          </p>
+          <p style="margin-bottom: 15px; color: #333; line-height: 1.6;">
+            It has been a true pleasure guiding you through these great universal writers. I wish you all the success in the world, and I hope to see you again next semester in <strong>"Art & Culture"</strong>.
+          </p>
+          <p style="margin-bottom: 0; color: #333; line-height: 1.6;">
+            If you already played, your score is safe. The leaderboard remains visible. Now, go rest, breathe, and get ready to conquer.
+          </p>
         </div>
-        <button class="btn" onclick="showLeaderboard()">🏆 View Final Leaderboard</button>
+
+        <div class="poem-box">
+          <div class="poem-title">Despedida</div>
+          Si muero,<br>
+          dejad el balcón abierto.<br><br>
+          El niño come naranjas.<br>
+          (Desde mi balcón lo veo).<br><br>
+          El segador siega el trigo.<br>
+          (Desde mi balcón lo siento).<br><br>
+          ¡Si muero,<br>
+          dejad el balcón abierto!<br>
+          <div class="poem-author">- Federico García Lorca</div>
+        </div>
+
+        <div style="margin-top: 30px;">
+          <button class="btn" onclick="showLeaderboard()">🏆 View Final Leaderboard</button>
+        </div>
+
+        <div style="margin-top: 40px; border-top: 1px solid #ddd; padding-top: 20px;">
+          <p style="font-size: 1.2rem; font-weight: bold; color: #004943; margin: 0;">Prof. Javi 🍏🎭</p>
+        </div>
       </div>
     `;
     progressFill.style.width = '100%';
   }
 
-  // ============================================================
-  // PANTALLA DE IDENTIFICACIÓN
-  // ============================================================
   function showIdentificationScreen() {
     if (isChallengeClosed()) {
       showClosedScreen();
@@ -973,7 +1049,7 @@
             <li>You have <strong>${SECONDS_PER_QUESTION} seconds per question</strong></li>
             <li>If time runs out, the question is marked as <strong>incorrect</strong></li>
             <li>Total time per attempt: <strong>${SECONDS_PER_QUESTION * 12 / 60} minutes</strong></li>
-            <li>The challenge closes on <strong>December 8, 1:20 PM (CDMX)</strong></li>
+            <li>The challenge closes on <strong>December 8, 1:00 PM (CDMX)</strong></li>
           </ul>
         </div>
 
@@ -1028,9 +1104,6 @@
     startGame();
   }
 
-  // ============================================================
-  // JUEGO
-  // ============================================================
   function startGame() {
     if (isChallengeClosed()) {
       showClosedScreen();
@@ -1197,9 +1270,6 @@
     showQuestion();
   }
 
-  // ============================================================
-  // PANTALLA FINAL + ENVÍO A SHEETDB
-  // ============================================================
   function showEndScreen() {
     if (timerInterval) {
       clearInterval(timerInterval);
@@ -1222,29 +1292,65 @@
     localStorage.setItem(storageKey, newTotal);
     localStorage.setItem(`guw_attempts_${studentEmail}`, attemptNumber);
 
-    let title, message, tip;
+    let title, scoreClass;
+
+    if (score >= 84) {
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#004943', '#F18625', '#28a745', '#ffffff']
+      });
+      setTimeout(() => {
+        confetti({ particleCount: 80, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 80, angle: 120, spread: 55, origin: { x: 1 } });
+      }, 500);
+    }
 
     if (score === 120) {
-      title = "🏆 PERFECTION!";
-      message = "You nailed every single question. This is extraordinary.";
-      tip = "<strong>Tip:</strong> You're more than ready for the Final Exam. Keep your momentum by reviewing the two topics you find most challenging—even perfection has room for mastery.";
+      title = "🏆 The Universal Writer (PERFECTION)";
+      scoreClass = "perfect";
     } else if (score >= 108) {
       title = "🌟 OUTSTANDING!";
-      message = "You're in excellent shape for the Final Exam.";
-      tip = "<strong>Tip:</strong> Focus on the one or two questions you missed. Re-read those specific topics and try teaching them to a classmate. Teaching is the fastest way to lock in knowledge.";
+      scoreClass = "outstanding";
     } else if (score >= 84) {
       title = "✅ YOU PASS!";
-      message = "You made it, but just barely. There's room to grow.";
-      tip = "<strong>Tip:</strong> Create a concept map connecting all twelve topics. Then use active recall: close your notes and explain each topic out loud. Repeat until you can do it without hesitation.";
+      scoreClass = "pass";
     } else {
       title = "📚 KEEP STUDYING";
-      message = "This score means you need more review before the Final Exam.";
-      tip = "<strong>Tip:</strong> Don't panic. Start with the topic you feel most confident about, then move to the hardest one. Use flashcards, teach a friend, and get a good night's sleep before the exam. You've got this.";
+      scoreClass = "keep";
     }
+
+    const motivationalMessages = [
+      `You've got the map, ${studentUsername}. Now go conquer the final! 🗺️👑`,
+      `Twelve topics, one brain, and a whole lot of potential. You've got this, ${studentUsername}! 🧠✨`,
+      `${studentUsername}, you're not just surviving the final—you're rising to meet it! 🚀`,
+      `The only way out is through, ${studentUsername}. And you're more than ready. ⚔️`,
+      `Remember, ${studentUsername}: even the greatest heroes had their moments of doubt. Keep going! 🦸‍♂️`,
+      `Your name is ${studentUsername}, and you're about to make this exam your masterpiece. 🎨`,
+      `Trust your training, ${studentUsername}. You know more than you think you do. 💡`,
+      `This is your final boss level, ${studentUsername}. Level up and claim the victory! 🎮`,
+      `They wrote the books, but you're writing your own story, ${studentUsername}. Make it epic! 📖`,
+      `Hey, ${studentUsername}! Look how far you've come. Now finish strong! 🏁`,
+      
+      // NUEVOS MENSAJES ESPECIALES
+      `You can keep playing and reviewing, ${studentUsername}. But honestly? If you decide to stop right here, you are more than prepared to triumph in the exam. The knowledge is already yours. Trust it. - Prof. Javi 🍏🎭`,
+      `${studentUsername}, whether you play again or close this window, remember: I have full confidence in you. You are ready to crush this final. I wish you all the success in the world, and I'll see you next semester in "Art & Culture"! - Prof. Javi 🍏🎭`,
+      `Great job, ${studentUsername}! Keep practicing if you want that perfect score, but know that you are fully equipped to succeed. Trust your knowledge. See you at the top! - Prof. Javi 🍏🎭`
+    ];
+
+    const lastMessageIndex = localStorage.getItem('guw_last_message');
+    let newMessageIndex;
+    do {
+      newMessageIndex = Math.floor(Math.random() * motivationalMessages.length);
+    } while (motivationalMessages.length > 1 && newMessageIndex.toString() === lastMessageIndex);
+
+    localStorage.setItem('guw_last_message', newMessageIndex.toString());
+    const randomMessage = motivationalMessages[newMessageIndex];
 
     gameContent.innerHTML = `
       <div class="end-screen">
-        <h2>${title}</h2>
+        <h2 class="${scoreClass}">${title}</h2>
 
         <div class="stats-row">
           <div class="stat-box">
@@ -1261,8 +1367,33 @@
           </div>
         </div>
 
-        <div class="final-message">${message}</div>
-        <div class="final-tip">${tip}</div>
+        <div class="final-message" style="font-size: 1.15rem; font-weight: 600; color: #004943; margin: 15px 0;">
+          ${randomMessage}
+        </div>
+
+        <div class="study-arsenal">
+          <h3 style="color: #004943; font-size: 1.1rem; margin-bottom: 15px; text-align: left;">🛠️ Your Study Arsenal</h3>
+          
+          <a href="https://drive.google.com/file/d/1mSNaXipJR06WQd1nUc51X-Kra_8FuPN3/view?usp=sharing" target="_blank" rel="noopener" class="arsenal-btn roadmap">
+            <div class="arsenal-text">
+              <span class="arsenal-title">🗺️ Download Your Exam Roadmap (PDF)</span>
+              <span class="arsenal-desc">Complete visual guide with all 12 topics and review questions.</span>
+            </div>
+            <span class="arsenal-arrow">↗</span>
+          </a>
+
+          <a href="https://notebook.google.com/notebook/832f6713-e120-418f-944e-c3f3258301c6" target="_blank" rel="noopener" class="arsenal-btn notebook">
+            <div class="arsenal-text">
+              <span class="arsenal-title">📓 Gemini NotebookLM Workspace</span>
+              <span class="arsenal-desc">Curated study notebook with sources, notes, and summaries.</span>
+            </div>
+            <span class="arsenal-arrow">↗</span>
+          </a>
+          
+          <p style="font-size: 0.75rem; color: #dc3545; margin-top: 10px; text-align: left;">
+            ⚠️ You must be logged in with your official Tecmilenio account to access these links.
+          </p>
+        </div>
 
         <div class="submission-box" id="submissionBox">
           <p>📤 Submitting your score...</p>
@@ -1276,6 +1407,13 @@
         <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">
           Playing as <strong>${studentUsername}</strong> (${studentEmail})
         </p>
+
+        <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 15px;">
+          <p style="font-size: 0.95rem; color: #666; font-style: italic; margin: 0;">
+            "It has been an honor to be your guide through these stories. See you in Art & Culture!"<br>
+            <span style="font-weight: bold; color: #004943; margin-top: 5px; display: inline-block;">- Prof. Javi 🍏🎭</span>
+          </p>
+        </div>
       </div>
     `;
 
@@ -1330,9 +1468,6 @@
     submitScoreToSheetDB(score, newTotal);
   }
 
-  // ============================================================
-  // RANKING
-  // ============================================================
   async function showLeaderboard() {
     gameContent.innerHTML = `
       <div class="leaderboard-screen">
@@ -1453,9 +1588,6 @@
     return div.innerHTML;
   }
 
-  // ============================================================
-  // INIT
-  // ============================================================
   if (isChallengeClosed()) {
     showClosedScreen();
   } else {
